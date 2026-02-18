@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(find:*)",
+      "WebSearch",
+      "Bash(.mvnw.cmd clean test:*)",
+      "Bash(\"C:/source/samples/java/messages/mvnw.cmd\" clean test -f \"C:/source/samples/java/messages/pom.xml\")",
+      "Bash(\"C:/source/samples/java/messages/mvnw.cmd\" dependency:tree -f \"C:/source/samples/java/messages/pom.xml\" -Dscope=test)",
+      "WebFetch(domain:mvnrepository.com)",
+      "WebFetch(domain:rieckpil.de)",
+      "WebFetch(domain:github.com)",
+      "Bash(jar tf:*)"
+    ]
+  }
+}

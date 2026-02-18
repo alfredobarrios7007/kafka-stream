@@ -1,0 +1,7 @@
+target/
+.idea/
+.git/
+*.md
+kafka-docker-compose/
+redis-docker-compose/
+.claude/

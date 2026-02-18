@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  redis-master:
+    image: redis:7-alpine
+    container_name: redis-master
+    command: redis-server --requirepass redispassword --masterauth redispassword
+    ports:
+      - "6380:6379"
+    networks:
+      - redis-sentinel-net
+
+  redis-replica:
+    image: redis:7-alpine
+    container_name: redis-replica
+    command: >
+      redis-server
+      --requirepass redispassword
+      --masterauth redispassword
+      --replicaof redis-master 6379
+    depends_on:
+      - redis-master
+    networks:
+      - redis-sentinel-net
+
+  sentinel-1:
+    image: redis:7-alpine
+    container_name: sentinel-1
+    command: >
+      redis-sentinel /usr/local/etc/redis/sentinel.conf
+    volumes:
+      - ./sentinel1.conf:/usr/local/etc/redis/sentinel.conf
+    depends_on:
+      - redis-master
+      - redis-replica
+    ports:
+      - "26379:26379"
+    networks:
+      - redis-sentinel-net
+
+  sentinel-2:
+    image: redis:7-alpine
+    container_name: sentinel-2
+    command: >
+      redis-sentinel /usr/local/etc/redis/sentinel.conf
+    volumes:
+      - ./sentinel2.conf:/usr/local/etc/redis/sentinel.conf
+    depends_on:
+      - redis-master
+      - redis-replica
+    ports:
+      - "26380:26379"
+    networks:
+      - redis-sentinel-net
+
+  sentinel-3:
+    image: redis:7-alpine
+    container_name: sentinel-3
+    command: >
+      redis-sentinel /usr/local/etc/redis/sentinel.conf
+    volumes:
+      - ./sentinel3.conf:/usr/local/etc/redis/sentinel.conf
+    depends_on:
+      - redis-master
+      - redis-replica
+    ports:
+      - "26381:26379"
+    networks:
+      - redis-sentinel-net
+
+networks:
+  redis-sentinel-net:
+    driver: bridge

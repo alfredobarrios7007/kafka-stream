@@ -1,0 +1,40 @@
+{
+  "realm": "messages",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "messages-api",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8090/*",
+        "http://localhost:8180/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8090",
+        "http://localhost:8180"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "testuser",
+      "enabled": true,
+      "email": "testuser@example.com",
+      "firstName": "Test",
+      "lastName": "User",
+      "emailVerified": true,
+      "requiredActions": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "testpass",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
